@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Nabila — De la part de David</title>
+<style>
+:root{--bg1:#ffe4e6;--bg2:#fef3c7;--bg3:#e0e7ff;--ov:rgba(255,255,255,.64);--tx:#1f2937;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1020;--bg2:#2a2010;--bg3:#151a35;--ov:rgba(22,12,34,.62);--tx:#fff}}
+:root[data-theme="dark"]{--bg1:#2a1020;--bg2:#2a2010;--bg3:#151a35;--ov:rgba(22,12,34,.62);--tx:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{position:relative;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
+main{width:100%;max-width:640px;position:relative;z-index:2}
+#bgfull{position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3))}
+#cf{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+section{display:none;position:relative}
+section.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.in{position:relative;padding:26px 18px;display:flex;flex-direction:column;gap:12px;min-height:560px}
+.c{padding:12px 15px;border-radius:18px;background:linear-gradient(var(--ov),var(--ov)),var(--ph) var(--pos,center)/cover no-repeat;border-left:6px solid var(--a);overflow:hidden;line-height:1.55;font-size:15.5px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.c b{color:var(--a)}
+.c .big{font-size:21px;display:block;margin-bottom:2px;font-weight:800;color:var(--a)}
+.c:nth-of-type(1){--pos:center top}.c:nth-of-type(2){--pos:center}.c:nth-of-type(3){--pos:center bottom}
+.song{text-align:center;font-style:italic;line-height:2;border-left:0;border-top:5px solid var(--a)}
+.sig{align-self:flex-end;background:linear-gradient(90deg,#e11d48,#f59e0b);color:#fff;padding:7px 18px;border-radius:99px;font-style:italic;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.nav{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 24px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#e11d48,#db2777);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+button.g{background:rgba(255,255,255,.95);color:#1f2937}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+#glob{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:9;padding:8px 12px;border-radius:99px;background:rgba(17,24,39,.88)}
+@media (prefers-reduced-motion:reduce){section.on{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<button id="glob" onclick="gl()" title="Couper ou réactiver la musique" hidden>🔊</button>
+<audio id="mp3" src="chanson.mp3" loop preload="auto"></audio>
+<div id="bgfull"></div>
+<canvas id="cf"></canvas>
+<main>
+
+<section id="p1" style="--ph:url(photos/photo1.jpg)" class="on">
+  <div class="in">
+    <div class="c" style="--a:#e11d48"><span class="big">Coucou Nabila ✨</span>Alerte lumière ! Avec ton <b>teint clair</b>, on pourrait presque économiser l'électricité autour de toi. 😂 J'espère que tu vas super bien aujourd'hui.</div>
+    <div class="c" style="--a:#d97706">C'est <b>David</b> ! J'ai préparé ce petit mot rien que pour toi, avec beaucoup de sincérité (et un peu de n'importe quoi). Je te souhaite de beaux moments, de belles réussites et <b>les meilleurs jours de ta vie</b> 🎉</div>
+    <div class="c" style="--a:#7c3aed">Prépare-toi : la suite contient des souvenirs, des taquineries et un poste très important à pourvoir… 👀</div>
+    <div class="sig">— David 🌸</div>
+    <div class="nav" style="justify-content:flex-end"><button onclick="go(2,true)">Suivant 👉</button></div>
+  </div>
+</section>
+
+<section id="p2" style="--ph:url(photos/photo2.jpg)">
+  <div class="in">
+    <div class="c" style="--a:#0284c7"><span class="big">Le fameux banc 🪑</span>Je repense souvent à notre <b>même banc</b>. Même <b>pendant les compositions</b>, on trouvait toujours le moyen de se taquiner, tout doucement, comme deux élèves très sérieux… en apparence.</div>
+    <div class="c" style="--a:#db2777">Pendant que les autres suaient sur leurs copies, nous, on faisait <b>des fous rires discrets</b> et des piques amicales. Les surveillants ont eu de la chance qu'on soit discrets 🤫😂</div>
+    <div class="c" style="--a:#059669">Cette complicité naturelle me fait encore sourire aujourd'hui, et c'est un très beau souvenir que je garde précieusement 💚</div>
+    <div class="nav"><button class="g" onclick="go(1)">👈 Précédent</button><button onclick="go(3)">Suivant 👉</button></div>
+  </div>
+</section>
+
+<section id="p3" style="--ph:url(photos/photo3.jpg)">
+  <div class="in">
+    <div class="c" style="--a:#7c3aed"><span class="big">Madame la Conseillère 👩‍💼</span>Tu me donnais des <b>conseils sur les filles et sur comment les aborder</b>, avec une assurance digne d'un grand professeur. Respect, honnêtement ! 🎓</div>
+    <div class="c" style="--a:#ea580c">Même si nous ne sommes plus ensemble, tu n'as pas encore pris ta retraite de conseillère, et <b>aucun candidat ne s'est présenté pour te remplacer</b>. Le poste est donc toujours à toi !</div>
+    <div class="c" style="--a:#e11d48">⚠️ <b>Avis officiel :</b> ne démissionne surtout pas, n'abandonne pas ton poste, et ne rate pas ta mission. Je veux toujours te voir à ton poste ! 😂😂😂</div>
+    <div class="nav"><button class="g" onclick="go(2)">👈 Précédent</button><button onclick="go(4)">Suivant 👉</button></div>
+  </div>
+</section>
+
+<section id="p4" style="--ph:url(photos/photo4.jpg)">
+  <div class="in">
+    <div class="c" style="--a:#e11d48"><span class="big">Un peu de sérieux 💖</span>C'est à partir de cette année que je me suis autant attaché à toi et que je t'ai donné tout mon cœur. Aujourd'hui, nos chemins ne sont plus les mêmes, mais je ne regrette rien de ce que nous avons partagé.</div>
+    <div class="c song" style="--a:#f59e0b">🎵 <b>La chanson du banc</b> 🎵<br>
+      « Ton teint clair brillait comme un rayon du matin,<br>
+      Sur le même banc où se croisaient nos chemins.<br>
+      Pendant les compositions, nos taquineries revenaient,<br>
+      Et tes conseils de conseillère, toujours, m'accompagnaient.<br>
+      Pas de retraite sans remplaçant : garde ton poste, c'est certain,<br>
+      Je veux te voir à ton poste, jusqu'à demain ! » 😂</div>
+    <div class="c" style="--a:#4f46e5">Que nos routes se croisent encore ou non, je te souhaite de tout cœur de la <b>joie</b>, de la <b>réussite</b> et <b>les meilleurs jours de ta vie</b>. Merci pour tout, Nabila 🌈</div>
+    <div class="sig">David ✨</div>
+    <div class="nav"><button class="g" onclick="go(3)">👈 Précédent</button><button onclick="go(1)">Revoir 🔁</button></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+let auto=false;
+function go(n,a){
+  if(a&&!auto){auto=true;}
+  if(auto&&!muted&&!pon&&$('mp3').paused)play();
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  $('p'+n).classList.add('on');scrollTo({top:0,behavior:'smooth'});
+}
+const SRC=['chanson.mp3','Chanson.mp3','musique.mp3','song.mp3'];
+let si=0,ctx=null,pon=false,tm=null,muted=false;
+const seq=[[329.63,130.81,.5],[392,0,.45],[493.88,0,.55],[523.25,174.61,.75],[493.88,0,.45],[440,146.83,.65],[392,0,.5],[329.63,196,.55],[392,0,.5],[440,174.61,.6],[392,0,.5],[329.63,196,.5],[293.66,0,.55],[261.63,130.81,1.2]];
+function ico(on){$('glob').hidden=false;$('glob').textContent=on?'🔊':'🔇';}
+function play(){
+  const p=$('mp3');
+  p.onplaying=()=>ico(true);
+  p.onpause=()=>ico(false);
+  p.onerror=nextSrc;
+  if(!p.getAttribute('src'))p.src=SRC[0];
+  const r=p.play();
+  if(r&&r.catch)r.catch(e=>{if(e&&e.name==='NotSupportedError')nextSrc();});
+}
+function nextSrc(){
+  const p=$('mp3');si++;
+  if(si<SRC.length){p.src=SRC[si];p.play().catch(()=>{});}
+  else{p.removeAttribute('src');piano();}
+}
+function note(f,t,d,v,ty){const o=ctx.createOscillator(),g=ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02);}
+function stopPiano(){pon=false;clearTimeout(tm);if(ctx){ctx.close().catch(()=>{});ctx=null;}}
+function piano(){
+  try{
+    stopPiano();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    ctx=new A();pon=true;ico(true);
+    let t=ctx.currentTime+.05;
+    seq.forEach(([f,b,d])=>{note(f,t,d,.14,'triangle');note(f/2,t,d,.05,'sine');if(b)note(b,t,d*1.8,.1,'sine');t+=d*.92;});
+    tm=setTimeout(()=>{if(pon)piano();},(t-ctx.currentTime)*1000+350);
+  }catch(e){stopPiano();}
+}
+function gl(){
+  const p=$('mp3');
+  if(pon){muted=true;stopPiano();ico(false);return;}
+  if(p.getAttribute('src')){if(p.paused){muted=false;p.play().catch(()=>{});}else{muted=true;p.pause();}}
+  else{muted=false;piano();}
+}
+const cv=$('cf'),cx=cv.getContext('2d'),cols=['#f43f5e','#f59e0b','#8b5cf6','#06b6d4','#22c55e','#ec4899','#facc15'];
+let W,H,ps=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rs();addEventListener('resize',rs);
+function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,w:6+Math.random()*7,h:9+Math.random()*9,c:cols[Math.floor(Math.random()*cols.length)],v:1.2+Math.random()*2.2,r:Math.random()*6,vr:(Math.random()-.5)*.2,d:Math.random()*6,dx:(Math.random()-.5)*1.2};}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const n=Math.min(70,Math.floor(W/8));for(let i=0;i<n;i++)ps.push(mk(false));
+  (function f(){cx.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.y+=p.v;p.d+=.03;p.x+=p.dx+Math.sin(p.d);p.r+=p.vr;
+      if(p.y>H+15){Object.assign(p,mk(true));}
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+    requestAnimationFrame(f);})();
+}
+</script>
+</body>
+</html>
